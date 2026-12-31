@@ -1,6 +1,8 @@
 import { notFound } from 'next/navigation';
 import categories from '@/lib/data/categories.json';
 import Explorer from '@/components/Explorer';
+export const revalidate = 86400;
+export const dynamicParams = true;
 export function generateStaticParams() { return categories.map(c => ({ slug: c.slug })); }
 export async function generateMetadata({ params }) {
   const { slug } = await params;

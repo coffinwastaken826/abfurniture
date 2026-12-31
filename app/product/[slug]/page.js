@@ -8,7 +8,10 @@ import Gallery from '@/components/Gallery';
 import ProductActions from '@/components/ProductActions';
 import ProductCard from '@/components/ProductCard';
 const bySlug = Object.fromEntries(products.map(p => [p.slug, p]));
-export function generateStaticParams() { return products.map(p => ({ slug: p.slug })); }
+// ISR: no product pages at build time; each generates on first visit and caches.
+export const revalidate = 86400;
+export const dynamicParams = true;
+export function generateStaticParams() { return []; }
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const p = bySlug[slug];
