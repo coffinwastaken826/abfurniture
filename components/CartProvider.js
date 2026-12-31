@@ -13,7 +13,7 @@ export default function CartProvider({ children }) {
     setItems(prev => {
       const f = prev.find(i => i.slug === p.slug);
       return f ? prev.map(i => i.slug === p.slug ? { ...i, qty: i.qty + qty } : i)
-               : [...prev, { slug: p.slug, name: p.name, price: p.price, img: p.img, qty }];
+               : [...prev, { slug: p.slug, name: p.name, price: p.price, img: p.img, alt: p.alt || p.name, qty }];
     });
     setOpen(true);
   };
@@ -33,7 +33,7 @@ export default function CartProvider({ children }) {
           <h2>Your Basket ({count})</h2>
           {items.length === 0 ? <p>Your basket is empty.</p> : items.map(i => (
             <div className="cart-item" key={i.slug}>
-              <img src={i.img} alt={i.name} />
+              <img src={i.img} alt={i.alt || i.name} width="152" height="120" loading="lazy" />
               <div style={{flex:1}}>
                 <strong>{i.name}</strong>
                 <div>{money(i.price)} × {i.qty} = <strong>{money(i.price * i.qty)}</strong></div>

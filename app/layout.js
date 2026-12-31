@@ -9,14 +9,31 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 export const metadata = {
   metadataBase: new URL(SITE.url),
   title: { default: 'AB Furniture | Sofas, Beds & Wardrobes Delivered UK Wide', template: '%s | AB Furniture' },
-  description: 'Velvet and fabric sofas, Chesterfield and corner sofas, Turkish sofa beds, divan and ottoman beds, and mirrored wardrobes from 1 to 10 doors. UK nationwide delivery, cash on delivery.',
-  openGraph: { siteName: 'AB Furniture', type: 'website', locale: 'en_GB' },
+  description: 'Velvet sofas, Turkish sofa beds, divan and ottoman beds and mirrored wardrobes 1 to 10 doors. UK delivery, cash on delivery.',
+  keywords: ['sofas UK', 'Turkish sofa beds', 'divan beds', 'ottoman storage beds', 'mirrored wardrobes', 'bedroom furniture', 'cash on delivery furniture'],
+  openGraph: { siteName: 'AB Furniture', type: 'website', locale: 'en_GB', url: SITE.url },
+  twitter: { card: 'summary_large_image' },
+  robots: { index: true, follow: true },
 };
 export default function RootLayout({ children }) {
-  const ld = { '@context': 'https://schema.org', '@type': 'FurnitureStore', name: 'AB Furniture',
-    url: SITE.url, telephone: SITE.phoneDisplay, email: SITE.email,
-    address: { '@type': 'PostalAddress', streetAddress: 'Unit 1, Westminster Industrial Estate, Cradley Road', addressLocality: 'West Midlands', postalCode: 'DY2 9SW', addressCountry: 'GB' },
-    priceRange: '£40 - £1120' };
+  const address = { '@type': 'PostalAddress', streetAddress: 'Unit 1, Westminster Industrial Estate, Cradley Road',
+    addressLocality: 'West Midlands', postalCode: 'DY2 9SW', addressCountry: 'GB' };
+  const ld = { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'FurnitureStore', '@id': `${SITE.url}/#store`, name: 'AB Furniture',
+      url: SITE.url, telephone: SITE.phoneDisplay, email: SITE.email, address,
+      areaServed: { '@type': 'Country', name: 'United Kingdom' },
+      priceRange: '£40 - £1120',
+      description: 'UK furniture store selling velvet and fabric sofas, Turkish sofa beds, divan and ottoman beds, mirrored wardrobes and bedroom furniture, with nationwide delivery and cash on delivery.' },
+    { '@type': 'Organization', '@id': `${SITE.url}/#organization`, name: 'AB Furniture',
+      url: SITE.url, telephone: SITE.phoneDisplay, email: SITE.email, address,
+      contactPoint: { '@type': 'ContactPoint', telephone: SITE.phoneDisplay,
+        contactType: 'sales', areaServed: 'GB', availableLanguage: 'en' } },
+    { '@type': 'WebSite', '@id': `${SITE.url}/#website`, name: 'AB Furniture', url: SITE.url,
+      publisher: { '@id': `${SITE.url}/#organization` },
+      potentialAction: { '@type': 'SearchAction',
+        target: { '@type': 'EntryPoint', urlTemplate: `${SITE.url}/shop/?q={search_term_string}` },
+        'query-input': 'required name=search_term_string' } },
+  ] };
   return (
     <html lang="en-GB" className={`${fraunces.variable} ${inter.variable}`}>
       <body>

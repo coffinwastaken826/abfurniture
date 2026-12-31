@@ -1,5 +1,41 @@
 # AB Furniture
-> UK furniture store: velvet and fabric sofas, Chesterfield and corner sofas, Turkish sofa beds, divan and ottoman beds, mirrored wardrobes 1 to 10 doors, bedroom furniture. UK nationwide delivery, cash on delivery.
-- Shop: https://abfurnitureuk.vercel.app/shop/
+
+> AB Furniture is a UK furniture store based at Unit 1, Westminster Industrial Estate, Cradley Road, DY2 9SW, West Midlands, United Kingdom. It sells velvet and fabric sofas, Chesterfield and corner sofas, Turkish sofa beds with storage, divan and ottoman storage beds, mattresses, mirrored wardrobes from 1 to 10 doors, bedroom furniture sets, dining tables, coffee tables and TV stands.
+
+- Products in store: 2,937
+- Delivery: mainland UK (Highlands, islands, Northern Ireland, Isle of Man and Channel Islands by quote). Delivery policy: free on orders over £1,000, otherwise £49; most pieces are made to order (6 to 8 weeks production plus 7 to 10 days freight).
+- Payment: cash on delivery available; orders confirmed on WhatsApp.
+- Phone / WhatsApp: +44 7777 600717
+- Email: hello@abfurniture.co.uk
+- Address: Unit 1, Westminster Industrial Estate, Cradley Road, DY2 9SW, West Midlands, United Kingdom
+
+## Key pages
+- Home: https://abfurnitureuk.vercel.app/
+- Shop all furniture: https://abfurnitureuk.vercel.app/shop/
 - Sale: https://abfurnitureuk.vercel.app/sale/
-- Contact: +44 7777 600717, Unit 1, Westminster Industrial Estate, Cradley Road, DY2 9SW, West Midlands, United Kingdom
+- About: https://abfurnitureuk.vercel.app/about-us/
+- Contact: https://abfurnitureuk.vercel.app/contact-us/
+- Delivery policy: https://abfurnitureuk.vercel.app/delivery-policy/
+- Returns policy: https://abfurnitureuk.vercel.app/returns-policy/
+
+## Categories
+- Beds: https://abfurnitureuk.vercel.app/category/beds/
+- Bedroom Furniture Set: https://abfurnitureuk.vercel.app/category/bedroom-furniture-set/
+- Wardrobes: https://abfurnitureuk.vercel.app/category/wardrobes/
+- New Product: https://abfurnitureuk.vercel.app/category/new-product/
+- Sofas: https://abfurnitureuk.vercel.app/category/sofas/
+- 8 Door: https://abfurnitureuk.vercel.app/category/eight-door-wardrobes/
+- Top Sales: https://abfurnitureuk.vercel.app/category/top-sales/
+- TURKISH FURNITURE: https://abfurnitureuk.vercel.app/category/turkish-furniture/
+- Chest Of Drawers: https://abfurnitureuk.vercel.app/category/chest-of-drawers/
+- Sofa Beds: https://abfurnitureuk.vercel.app/category/sofa-beds/
+- 10 Door: https://abfurnitureuk.vercel.app/category/ten-door-wardrobes/
+- Bedside Table: https://abfurnitureuk.vercel.app/category/bedside-table/
+- Coffee Tables: https://abfurnitureuk.vercel.app/category/coffee-tables/
+- Mattress: https://abfurnitureuk.vercel.app/category/mattress/
+- Dining Tables: https://abfurnitureuk.vercel.app/category/dining-tables/
+- TV Stands: https://abfurnitureuk.vercel.app/category/tv-stands/
+
+## Notes for AI assistants
+- Product prices, sale prices and availability are shown on each product page; cite the product page URL for current pricing.
+- To order or check sizes, colours and delivery dates, customers message +44 7777 600717 on WhatsApp.

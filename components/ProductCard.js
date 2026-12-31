@@ -8,7 +8,7 @@ export default function ProductCard({ p }) {
   return (
     <article className="card">
       <Link className="thumb" href={`/product/${p.slug}/`}>
-        <img src={p.img} alt={p.alt} loading="lazy" />
+        <img src={p.img} alt={p.alt || p.name} width="720" height="540" loading="lazy" decoding="async" />
         {off > 0 && <span className="badge">-{off}%</span>}
       </Link>
       <div className="body">

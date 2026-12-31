@@ -10,7 +10,7 @@ export default function Cart() {
       {cart.items.length === 0 ? <p>Your basket is empty. <Link href="/shop/" style={{fontWeight:700,color:'var(--brass)'}}>Browse furniture</Link></p>
       : <>
         {cart.items.map(i => <div className="cart-item" key={i.slug}>
-          <img src={i.img} alt={i.name} />
+          <img src={i.img} alt={i.alt || i.name} width="152" height="120" loading="lazy" />
           <div style={{flex:1}}><strong>{i.name}</strong>
             <div>{money(i.price)} × {i.qty} = <strong>{money(i.price * i.qty)}</strong></div>
             <button onClick={() => cart.setQty(i.slug, i.qty - 1)}>−</button>{' '}
