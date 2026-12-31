@@ -3,11 +3,13 @@ import Link from 'next/link';
 import products from '@/lib/data/products-index.json';
 import details from '@/lib/data/product-details.json';
 import { SITE, money } from '@/lib/site';
-import { catName, clip, stripHtml, abs, breadcrumbLd, shippingLd, returnsLd } from '@/lib/seo';
+import { catName, clip, stripHtml, abs, breadcrumbLd, shippingLd, returnsLd, pageMeta, uniqueProductTitles, uniqueProductDescriptions } from '@/lib/seo';
 import Gallery from '@/components/Gallery';
 import ProductActions from '@/components/ProductActions';
 import ProductCard from '@/components/ProductCard';
 const bySlug = Object.fromEntries(products.map(p => [p.slug, p]));
+const TITLES = uniqueProductTitles(products);
+const DESCS = uniqueProductDescriptions(products, details);
 // ISR: no product pages at build time; each generates on first visit and caches.
 export const revalidate = 86400;
 export const dynamicParams = true;
@@ -16,16 +18,10 @@ const priceText = (p) => p.range ? `${money(p.range[0])} to ${money(p.range[1])}
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const p = bySlug[slug];
-  if (!p) return {};
-  const d = details[slug];
-  const cat = p.cats[0] ? catName(p.cats[0]) : 'Furniture';
-  const base = stripHtml(d?.short || '');
-  const desc = clip(`${p.name} – ${priceText(p)} at AB Furniture. ${base || `${cat} with UK nationwide delivery and cash on delivery. Order on WhatsApp.`}`, 148);
-  return { title: clip(p.name, 48), description: desc,
-    alternates: { canonical: `/product/${slug}/` },
-    openGraph: { title: `${clip(p.name, 70)} | AB Furniture`, description: desc, type: 'website',
-      url: `${SITE.url}/product/${slug}/`, images: [{ url: p.img, alt: p.alt }] },
-    twitter: { card: 'summary_large_image', title: clip(p.name, 70), description: desc, images: [p.img] } };
+  if (!p) return { title: 'Product Not Found', robots: { index: false, follow: false } };
+  return pageMeta({ title: TITLES.get(slug), description: DESCS.get(slug),
+    path: `/product/${slug}/`, image: p.img, imageAlt: p.alt, type: 'website', // Next rejects og:type=product; Product JSON-LD + product:price meta carry it
+    price: p.price > 0 ? p.price : (p.range ? p.range[0] : null) });
 }
 export default async function Product({ params }) {
   const { slug } = await params;

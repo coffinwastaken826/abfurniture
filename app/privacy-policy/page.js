@@ -1,7 +1,8 @@
 import pages from '@/lib/data/pages.json';
+import { pageMeta } from '@/lib/seo';
 import { SITE, waLink } from '@/lib/site';
 const page = pages['privacy-policy'];
-export const metadata = { title: page.title, description: 'How AB Furniture collects, uses and protects your personal information when you browse the store or place an order.', alternates: { canonical: '/privacy-policy/' }, openGraph: { title: page.title + ' | AB Furniture', description: 'How AB Furniture collects, uses and protects your personal information when you browse the store or place an order.', url: 'https://abfurnitureuk.vercel.app/privacy-policy/' } };
+export const metadata = pageMeta({ title: 'Privacy Policy', description: 'How AB Furniture collects, uses and protects your personal information when you browse the store, message us on WhatsApp or place an order.', path: '/privacy-policy/' });
 export default function Page() {
   return (<>
     <section className="page-hero"><div className="wrap"><div className="kicker">AB Furniture</div><h1>{page.title}</h1></div></section>

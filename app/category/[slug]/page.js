@@ -4,7 +4,7 @@ import categories from '@/lib/data/categories.json';
 import products from '@/lib/data/products-index.json';
 import Explorer from '@/components/Explorer';
 import { SITE } from '@/lib/site';
-import { catName, categoryIntro, familySlugs, clip, breadcrumbLd, itemListLd } from '@/lib/seo';
+import { catName, categoryIntro, familySlugs, clip, breadcrumbLd, itemListLd, pageMeta, categoryTitle, categoryDescription } from '@/lib/seo';
 export const revalidate = 86400;
 export const dynamicParams = true;
 export function generateStaticParams() { return categories.map(c => ({ slug: c.slug })); }
@@ -12,14 +12,11 @@ const inCat = (slug) => { const fam = familySlugs(slug); return products.filter(
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const c = categories.find(x => x.slug === slug);
-  if (!c) return {};
+  if (!c) return { title: 'Category Not Found', robots: { index: false, follow: false } };
   const list = inCat(slug);
-  const desc = clip(categoryIntro(c, list.length), 155);
   const img = list.find(p => !p.img.includes('placeholder'));
-  return { title: `${catName(slug)}`, description: desc, alternates: { canonical: `/category/${slug}/` },
-    openGraph: { title: `${catName(slug)} | AB Furniture`, description: desc,
-      url: `${SITE.url}/category/${slug}/`, images: img ? [{ url: img.img, alt: img.alt }] : [] },
-    twitter: { card: 'summary_large_image', images: img ? [img.img] : [] } };
+  return pageMeta({ title: categoryTitle(c, list), description: categoryDescription(c, list),
+    path: `/category/${slug}/`, image: img?.img, imageAlt: img?.alt });
 }
 export default async function Category({ params }) {
   const { slug } = await params;

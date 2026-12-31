@@ -3,15 +3,12 @@ import Explorer from '@/components/Explorer';
 import products from '@/lib/data/products-index.json';
 import categories from '@/lib/data/categories.json';
 import { SITE } from '@/lib/site';
-import { catName, breadcrumbLd, itemListLd } from '@/lib/seo';
+import { catName, breadcrumbLd, itemListLd, pageMeta } from '@/lib/seo';
 const initial = products.slice(0, 24);
 const hero = products.find(p => p.cats.includes('top-sales'));
-export const metadata = { title: 'Shop All Furniture',
-  description: `Browse ${products.length.toLocaleString()} sofas, beds, wardrobes and bedroom furniture at AB Furniture. UK nationwide delivery, cash on delivery, order on WhatsApp.`,
-  alternates: { canonical: '/shop/' },
-  openGraph: { title: 'Shop All Furniture | AB Furniture', url: `${SITE.url}/shop/`,
-    images: [{ url: hero.img, alt: hero.alt }] },
-  twitter: { card: 'summary_large_image', images: [hero.img] } };
+export const metadata = pageMeta({ title: 'Shop All Furniture UK',
+  description: `Browse ${products.length.toLocaleString()} sofas, beds, wardrobes and bedroom furniture at AB Furniture, prices from £30. UK delivery, cash on delivery.`,
+  path: '/shop/', image: hero.img, imageAlt: hero.alt });
 export default function Shop() {
   const main = categories.filter(c => !c.parentSlug).sort((a, b) => b.count - a.count).slice(0, 12);
   return (<>

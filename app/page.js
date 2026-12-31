@@ -2,21 +2,17 @@ import Link from 'next/link';
 import products from '@/lib/data/products-index.json';
 import categories from '@/lib/data/categories.json';
 import ProductCard from '@/components/ProductCard';
+import HeroSlider from '@/components/HeroSlider';
 import { SITE, money } from '@/lib/site';
-import { FAQS, faqLd, familySlugs, catName } from '@/lib/seo';
+import { FAQS, faqLd, familySlugs, catName, pageMeta } from '@/lib/seo';
 const topCats = ['sofas','beds','wardrobes','sofa-beds','bedroom-furniture-set','ottoman-storage-beds','divan-beds','dining-tables','chest-of-drawers','turkish-furniture'];
 const featured = products.filter(p => p.cats.includes('top-sales'));
 const hero = featured[0] || products[0];
-const heroSide = featured.slice(1, 3);
-export const metadata = {
-  title: { absolute: 'AB Furniture | Sofas, Beds & Wardrobes Delivered UK Wide' },
-  description: 'AB Furniture: velvet sofas, Turkish sofa beds, divan and ottoman beds, mirrored wardrobes 1 to 10 doors. 2,900+ products, UK delivery, cash on delivery.',
-  alternates: { canonical: '/' },
-  openGraph: { title: 'AB Furniture | Sofas, Beds & Wardrobes Delivered UK Wide',
-    description: 'Over 2,900 sofas, beds and wardrobes. UK nationwide delivery, cash on delivery.',
-    url: SITE.url, images: [{ url: hero.img, alt: hero.alt }] },
-  twitter: { card: 'summary_large_image', images: [hero.img] },
-};
+const heroSlides = featured.filter(p => p.price > 0 && !p.img.includes('placeholder')).slice(0, 16);
+export const metadata = pageMeta({
+  title: 'AB Furniture | Sofas, Beds & Wardrobes UK Wide', absoluteTitle: true,
+  description: 'Shop 2,937 velvet sofas, Turkish sofa beds, divan and ottoman beds and mirrored wardrobes at AB Furniture. UK delivery, cash on delivery.',
+  path: '/', image: hero.img, imageAlt: hero.alt });
 export default function Home() {
   const cats = topCats.map(s => categories.find(c => c.slug === s)).filter(Boolean)
     .map(c => ({ ...c, img: products.find(p => p.cats.some(x => familySlugs(c.slug).includes(x)) && !p.img.includes('placeholder')) }));
@@ -38,18 +34,7 @@ export default function Home() {
           <div><b>Cash</b><span>on delivery</span></div>
         </div>
       </div>
-      <div className="hero-media">
-        <Link className="hero-main" href={`/product/${hero.slug}/`}>
-          <img src={hero.img} alt={hero.alt} width="720" height="540" fetchPriority="high" />
-          <span className="hero-cap"><strong>{hero.name}</strong><span>{money(hero.price)}</span></span>
-        </Link>
-        <div className="hero-side">
-          {heroSide.map(p => <Link key={p.slug} href={`/product/${p.slug}/`}>
-            <img src={p.img} alt={p.alt} width="360" height="270" loading="eager" />
-            <span className="hero-cap small"><strong>{p.name}</strong><span>{money(p.price)}</span></span>
-          </Link>)}
-        </div>
-      </div>
+      <HeroSlider slides={heroSlides} />
     </div></section>
 
     <section className="block"><div className="wrap">

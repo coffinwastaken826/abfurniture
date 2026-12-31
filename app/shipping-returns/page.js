@@ -1,7 +1,8 @@
 import pages from '@/lib/data/pages.json';
+import { pageMeta } from '@/lib/seo';
 import { SITE, waLink } from '@/lib/site';
 const page = pages['shipping-returns'];
-export const metadata = { title: page.title, description: 'AB Furniture shipping and returns information: UK delivery, return requests, refunds and damaged or faulty items.', alternates: { canonical: '/shipping-returns/' }, openGraph: { title: page.title + ' | AB Furniture', description: 'AB Furniture shipping and returns information: UK delivery, return requests, refunds and damaged or faulty items.', url: 'https://abfurnitureuk.vercel.app/shipping-returns/' } };
+export const metadata = pageMeta({ title: 'Shipping & Returns Information', description: 'AB Furniture shipping and returns information: UK delivery areas and charges, return requests, refunds and damaged or faulty furniture.', path: '/shipping-returns/' });
 export default function Page() {
   return (<>
     <section className="page-hero"><div className="wrap"><div className="kicker">AB Furniture</div><h1>{page.title}</h1></div></section>
