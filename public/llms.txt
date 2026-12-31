@@ -1,0 +1,5 @@
+# AB Furniture
+> UK furniture store: velvet and fabric sofas, Chesterfield and corner sofas, Turkish sofa beds, divan and ottoman beds, mirrored wardrobes 1 to 10 doors, bedroom furniture. UK nationwide delivery, cash on delivery.
+- Shop: https://abfurnitureuk.vercel.app/shop/
+- Sale: https://abfurnitureuk.vercel.app/sale/
+- Contact: +44 7777 600717, Unit 1, Westminster Industrial Estate, Cradley Road, DY2 9SW, West Midlands, United Kingdom
